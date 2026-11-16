@@ -1,0 +1,118 @@
+<mxfile host="Electron">
+  <diagram id="page-1" name="1. Проверка состава и условий заказа и расчёт стоимости">
+    <mxGraphModel dx="1560" dy="806" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1580" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="alg1-title" parent="1" style="text;html=1;align=center;fontSize=21;fontStyle=1;fontFamily=Arial;" value="1. Проверка состава и условий заказа и расчёт стоимости" vertex="1">
+          <mxGeometry height="40" width="1060" x="20" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-s" parent="1" style="rounded=1;arcSize=50;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;spacing=6;" value="Начало" vertex="1">
+          <mxGeometry height="48" width="310" x="390" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-in" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=20;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;spacing=6;" value="Ввод: заказ, позиции, изделия,&lt;br&gt;согласованные условия" vertex="1">
+          <mxGeometry height="78" width="310" x="390" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-base" parent="1" style="shape=rhombus;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;spacing=6;" value="n &gt; 0 и стоимость&lt;br&gt;доставки ≥ 0?" vertex="1">
+          <mxGeometry height="110" width="330" x="380" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-init" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;spacing=6;" value="S := 0; i := 0" vertex="1">
+          <mxGeometry height="68" width="310" x="390" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-loop" parent="1" style="shape=rhombus;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;spacing=6;" value="i &lt; n?" vertex="1">
+          <mxGeometry height="100" width="330" x="380" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-valid" parent="1" style="shape=rhombus;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;spacing=6;fontSize=13;" value="Количество &gt; 0, цена ≥ 0;&lt;br&gt;продавец соответствует заказу;&lt;br&gt;согласованы параметры, цена и срок&lt;br&gt;индивидуального изделия?" vertex="1">
+          <mxGeometry height="180" width="370" x="360" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-add" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;spacing=6;" value="S := S + количество[i] × цена[i]&lt;br&gt;i := i + 1" vertex="1">
+          <mxGeometry height="78" width="310" x="390" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-total" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;spacing=6;" value="T := S + стоимость доставки" vertex="1">
+          <mxGeometry height="68" width="270" x="50" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-ok" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=20;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;spacing=6;" value="Вывод: заказ корректен, T" vertex="1">
+          <mxGeometry height="68" width="270" x="50" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-endok" parent="1" style="rounded=1;arcSize=50;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;spacing=6;" value="Конец" vertex="1">
+          <mxGeometry height="48" width="270" x="50" y="965" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-err" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=20;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;spacing=6;" value="Вывод: ошибка проверки,&lt;br&gt;позиция i при её наличии" vertex="1">
+          <mxGeometry height="78" width="270" x="790" y="762" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-enderr" parent="1" style="rounded=1;arcSize=50;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;spacing=6;" value="Конец" vertex="1">
+          <mxGeometry height="48" width="270" x="790" y="912" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-note" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#dae8fc;strokeColor=#526880;fontColor=#14263b;fontSize=15;fontFamily=Arial;spacing=6;" value="Предусловие: нужные данные загружены;&lt;br&gt;доступ к данным позиции и принятой версии — O(1).&lt;br&gt;Время в худшем случае: O(n).&lt;br&gt;Дополнительная память: O(1), без входных данных.&lt;br&gt;Денежные расчёты — в целых минимальных единицах." vertex="1">
+          <mxGeometry height="170" width="880" x="110" y="1250" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-e0" edge="1" parent="1" source="alg1-s" style="rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#334155;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="alg1-in" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-e1" edge="1" parent="1" source="alg1-in" style="rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#334155;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="alg1-base" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-e2" edge="1" parent="1" source="alg1-base" style="rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#334155;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="alg1-init" value="Да">
+          <mxGeometry relative="1" y="-25" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alg1-e3" edge="1" parent="1" source="alg1-init" style="rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#334155;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="alg1-loop" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-e4" edge="1" parent="1" source="alg1-loop" style="rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#334155;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="alg1-valid" value="Да">
+          <mxGeometry relative="1" x="-0.6667" y="25" as="geometry">
+            <mxPoint y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alg1-e5" edge="1" parent="1" source="alg1-base" style="rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#334155;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="alg1-err" value="Нет">
+          <mxGeometry relative="1" x="-0.9391" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="925" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alg1-e6" edge="1" parent="1" source="alg1-loop" style="rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#334155;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="alg1-total" value="Нет">
+          <mxGeometry relative="1" x="-0.8033" y="-10" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="185" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alg1-e7" edge="1" parent="1" source="alg1-valid" style="rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#334155;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="alg1-add" value="Да">
+          <mxGeometry relative="1" x="0.1429" y="25" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alg1-e8" edge="1" parent="1" source="alg1-valid" style="rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#334155;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;" target="alg1-err" value="Нет">
+          <mxGeometry relative="1" x="-1" y="30" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="760" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alg1-e9" edge="1" parent="1" source="alg1-add" style="rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#334155;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" target="alg1-loop" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="545" y="1100" />
+              <mxPoint x="765" y="1100" />
+              <mxPoint x="765" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alg1-e10" edge="1" parent="1" source="alg1-total" style="rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#334155;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="alg1-ok" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-e11" edge="1" parent="1" source="alg1-ok" style="rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#334155;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="alg1-endok" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="alg1-e12" edge="1" parent="1" source="alg1-err" style="rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#334155;fontFamily=Arial;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="alg1-enderr" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
